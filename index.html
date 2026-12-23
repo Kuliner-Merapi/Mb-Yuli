@@ -513,7 +513,6 @@ body {
   </div>
 </div>
 
-<a class="wa" href="https://wa.me/6282377160602">💬 WA Pesan</a>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
@@ -840,8 +839,8 @@ body {
 
   loadCommentsFromSheets();
 </script>
-</body>
-  <button type="button" id="musicBtn" style="position:fixed;left:16px;bottom:190px;z-index:200;background:#8d2f00;color:#fff;border:none;padding:11px 16px;border-radius:50px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)">🔇 Musik</button>
+
+<button type="button" id="musicBtn" aria-label="Musik" style="position:fixed;top:8px;right:max(8px, calc(50% - 207px));z-index:200;width:42px;height:42px;border-radius:50%;background:#8d2f00;color:#fff;border:2px solid #fff;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35)">🔇</button>
 <audio id="bgMusic" src="musik.mp3" loop preload="none"></audio>
 <script>
 (function () {
@@ -850,8 +849,8 @@ body {
   let lanjutkan = false;
   music.volume = 0.3;
 
-  music.addEventListener('play', () => btn.textContent = '🔊 Musik');
-  music.addEventListener('pause', () => btn.textContent = '🔇 Musik');
+  music.addEventListener('play', () => btn.textContent = '🔊');
+  music.addEventListener('pause', () => btn.textContent = '🔇');
 
   function putar() {
     music.play().catch(() => {});
@@ -878,4 +877,5 @@ body {
   });
 })();
 </script>
+</body>
 </html>
