@@ -654,6 +654,10 @@ body {
       });
   }
 
+  function aman(teks) {
+    return String(teks == null ? '' : teks).replace(/[&<>"']/g, k => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+  }
+
   function renderComments(data) {
     const counterEl = document.getElementById('commentCounter');
     listComment.innerHTML = '';
@@ -679,22 +683,22 @@ body {
       item.className = 'comment-item';
       
       let htmlContent = `
-        <h4>✅ ${c.nama} <span style="font-size:0.7rem; color:#4caf50; font-weight:normal;">(Pelanggan Terverifikasi)</span></h4>
-        <p>${c.komentar}</p>
+        <h4>✅ ${aman(c.nama)} <span style="font-size:0.7rem; color:#4caf50; font-weight:normal;">(Pelanggan Terverifikasi)</span></h4>
+        <p>${aman(c.komentar)}</p>
       `;
 
-      if (c.balasan && c.balasan.trim() !== "") {
+      if (c.balasan && String(c.balasan).trim() !== "") {
         htmlContent += `
           <div class="owner-reply-box">
-            <b>Owner 🧡:</b> ${c.balasan}
+            <b>Owner 🧡:</b> ${aman(c.balasan)}
           </div>
         `;
       }
 
-      htmlContent += `<div class="comment-time">${c.tanggal}</div>`;
+      htmlContent += `<div class="comment-time">${aman(c.tanggal)}</div>`;
 
       if (isAdminLoggedIn) {
-        htmlContent += `<button class="btn-admin-reply" onclick="bukaFormBalasan('${c.row_id}', '${c.nama}')">💬 Balas / Ubah Balasan</button>`;
+        htmlContent += `<button class="btn-admin-reply" onclick="bukaFormBalasan(${Number(c.row_id)})">💬 Balas / Ubah Balasan</button>`;
       }
 
       item.innerHTML = htmlContent;
@@ -703,12 +707,12 @@ body {
     listComment.scrollTop = listComment.scrollHeight;
   }
 
-  window.bukaFormBalasan = function(rowId, namaPelanggan) {
+  window.bukaFormBalasan = function(rowId) {
     activeReplyRowId = rowId;
-    replyTargetName.textContent = namaPelanggan;
-    adminReplyText.value = "";
+        adminReplyText.value = "";
     
     const dataLama = dataKomentarGlobal.find(x => String(x.row_id) === String(rowId));
+    replyTargetName.textContent = dataLama ? dataLama.nama : '-';
     if(dataLama && dataLama.balasan) {
       adminReplyText.value = dataLama.balasan;
     }
@@ -723,7 +727,7 @@ body {
     activeReplyRowId = null;
   });
 
-  btnSubmitAdminReply.addEventListener('click', function() {
+  btnSubmitAdminReply.addEventListener('click', async function() {
     const textBalasan = adminReplyText.value.trim();
     if(textBalasan === "") {
       alert("Tuliskan isi kalimat balasan terlebih dahulu.");
@@ -735,6 +739,7 @@ body {
 
     const formData = new URLSearchParams();
     formData.append('action', 'reply');
+    formData.append('idToken', await auth.currentUser.getIdToken());
     formData.append('row_id', activeReplyRowId);
     formData.append('balasan', textBalasan);
 
@@ -763,7 +768,7 @@ body {
     });
   });
 
-  btnSubmit.addEventListener('click', function() {
+  btnSubmit.addEventListener('click', async function() {
     const user = auth.currentUser;
     if (!user) {
       alert('Silakan login menggunakan akun Google Anda terlebih dahulu.');
@@ -809,7 +814,7 @@ body {
     formData.append('hp', phone);
     formData.append('komentar', text);
     formData.append('tanggal', timeString);
-    formData.append('email', user.email); 
+    formData.append('idToken', await user.getIdToken());
 
     fetch(SCRIPT_URL, {
       method: 'POST',
