@@ -841,4 +841,41 @@ body {
   loadCommentsFromSheets();
 </script>
 </body>
+  <button type="button" id="musicBtn" style="position:fixed;left:16px;bottom:190px;z-index:200;background:#8d2f00;color:#fff;border:none;padding:11px 16px;border-radius:50px;font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)">🔇 Musik</button>
+<audio id="bgMusic" src="musik.mp3" loop preload="none"></audio>
+<script>
+(function () {
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  let lanjutkan = false;
+  music.volume = 0.3;
+
+  music.addEventListener('play', () => btn.textContent = '🔊 Musik');
+  music.addEventListener('pause', () => btn.textContent = '🔇 Musik');
+
+  function putar() {
+    music.play().catch(() => {});
+  }
+
+  function sentuhanPertama(e) {
+    document.removeEventListener('click', sentuhanPertama);
+    if (e.target !== btn) putar();
+  }
+  document.addEventListener('click', sentuhanPertama);
+
+  btn.addEventListener('click', () => {
+    if (music.paused) putar();
+    else music.pause();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      lanjutkan = !music.paused;
+      music.pause();
+    } else if (lanjutkan) {
+      putar();
+    }
+  });
+})();
+</script>
 </html>
