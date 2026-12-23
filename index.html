@@ -831,7 +831,7 @@ body {
         alert('Terima kasih! Ulasan resmi Anda berhasil terbit secara publik.');
         loadCommentsFromSheets();
       } else {
-        alert('Gagal mengirim ulasan.');
+        alert('Gagal mengirim ulasan: ' + (res.message || 'tidak diketahui'));
       }
     })
     .catch(error => {
